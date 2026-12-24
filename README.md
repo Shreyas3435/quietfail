@@ -1,12 +1,46 @@
+<p align="center"><img src=".github/banner.svg" width="100%" alt="quietfail: a status reading Active above eight green runs and four that never came"></p>
+
 # quietfail
 
 **Finds n8n workflows that look green but quietly stopped doing their job.**
 
 n8n's error workflow tells you when a run crashes. It can't tell you about a run that never started, or one that "succeeded" while a step inside it failed. quietfail checks for those across all your clients' n8n instances and writes a report you can forward.
 
+> [!IMPORTANT]
+> **You're welcome to read this code. To run, copy, change or share it, [ask me first](https://github.com/Shreyas3435/quietfail/issues/new?title=Permission%20request&body=Who%20I%20am%3A%0A%0AWhat%20I%20want%20to%20use%3A%0A%0AWhat%20for%3A%0A).** It is not open source.
+
+## Which of these three is broken?
+
+All three show a green **Active** badge in n8n.
+
+<details>
+<summary><b>A.</b> Runs every hour. Last run: 9 hours ago, successful.</summary>
+
+**Broken.** The schedule should have fired by now and didn't. No run means no error, so n8n's error workflow never hears about it.
+</details>
+
+<details>
+<summary><b>B.</b> Ran 5 minutes ago. Green tick on every step.</summary>
+
+**Could be broken.** If a step is set to "continue on error", n8n marks it as successful even when it failed. quietfail opens the run and reads what the step really returned.
+</details>
+
+<details>
+<summary><b>C.</b> Runs on time, no errors, ends with 0 items. Last week it ended with 40.</summary>
+
+**Probably broken.** It's working perfectly on nothing. That's often a changed filter or an expired login upstream.
+</details>
+
 ![Example report](docs/report.png)
 
-## Try it
+```mermaid
+flowchart LR
+    A["Your clients'<br/>n8n instances"] -->|"read only"| Q["quietfail<br/>on your machine"]
+    Q --> R["Report you<br/>can forward"]
+    Q --> S["Slack or Discord<br/>new problems only"]
+```
+
+## Try it, once you have permission
 
 You need Node 20 or newer and an n8n API key with only the `workflow:list` and `execution:list` scopes (n8n → Settings → n8n API). There is nothing else to install.
 
@@ -66,4 +100,13 @@ In `.env`, write each line as `export NAME=value`. Exit codes: `0` fine, `1` som
 
 ## Development
 
-`npm test` runs the tests. There are no dependencies. MIT licensed. Not affiliated with n8n.
+`npm test` runs the tests. There are no dependencies. Not affiliated with n8n.
+
+## Want to use it?
+
+Ask, and tell me what you have in mind.
+
+- [Open a permission request](https://github.com/Shreyas3435/quietfail/issues/new?title=Permission%20request&body=Who%20I%20am%3A%0A%0AWhat%20I%20want%20to%20use%3A%0A%0AWhat%20for%3A%0A) (public, with the questions filled in)
+- Email [shreyass3435@gmail.com](mailto:shreyass3435@gmail.com) if you'd rather keep it private
+
+Please wait for a yes before you use anything. The full terms are in [LICENSE](LICENSE).

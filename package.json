@@ -8,5 +8,5 @@
   "engines": { "node": ">=20" },
   "scripts": { "test": "node --test" },
   "keywords": ["n8n", "monitoring", "automation", "workflow", "silent-failure", "agency"],
-  "license": "MIT"
+  "license": "SEE LICENSE IN LICENSE"
 }
