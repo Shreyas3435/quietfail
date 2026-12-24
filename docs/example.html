@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>Automation health report</title><style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#1c2420;--soft:#59635d;--line:#dce0da;--high:#a92b1d;--medium:#855700;--low:#24627a;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#141916;--card:#1d2420;--ink:#e9eeea;--soft:#a3aea7;--line:#333d37;--high:#ff9d8f;--medium:#f0bd5c;--low:#86c8e0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:40px 20px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;margin:40px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}h3{font-size:17px;margin:0 0 4px}h4{font-size:15px;margin:24px 0 4px}
+p{margin:4px 0}.meta,.names,ul,.f p{color:var(--soft)}article{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin:12px 0;break-inside:avoid}
+.f{display:grid;grid-template-columns:112px 1fr;gap:12px;padding-top:8px}.tag{font-weight:600;font-size:14px;line-height:24px}.high .tag,.err{color:var(--high)}.medium .tag{color:var(--medium)}.low .tag{color:var(--low)}
+.f p,li,.names{overflow-wrap:anywhere;font-size:15px}ul{padding-left:20px}@media(max-width:520px){.f{grid-template-columns:1fr;gap:0}}
+</style></head><body><main><h1>2 problems to fix now</h1><p class="meta">7 active workflows checked on 2026-12-24 08:00 UTC</p>
+<section><h2>Acme Dental (example)</h2><article><h3>Appointment reminders</h3><div class="f high"><span class="tag">Fix now</span><div><strong>Scheduled runs have stopped</strong><p>Its schedule never leaves more than 1 day between runs, but the last recorded run was 6 days ago.</p></div></div></article><article><h3>New patient to CRM</h3><div class="f high"><span class="tag">Fix now</span><div><strong>&#34;Create contact&#34; failed inside runs marked successful</strong><p>10 of 10 successful runs checked, latest 12 minutes ago (run 4821): 401 Unauthorized</p></div></div></article>
+
+<h4>2 active workflows with nothing to report</h4><p class="names">Daily bookings, Review requests</p></section>
+<section><h2>Bright Studio (example)</h2><article><h3>Invoice sync</h3><div class="f medium"><span class="tag">Look into</span><div><strong>Runs succeed but have stopped producing anything</strong><p>The last 7 runs checked produced no items; earlier ones did. Runs end at &#34;Get invoices&#34; with no items.</p></div></div></article>
+<h4>What could not be judged</h4><ul><li><strong>Lead intake</strong>: Successful runs are not saved for this workflow, so silence and empty results cannot be judged.</li></ul>
+<h4>1 active workflow with nothing to report</h4><p class="names">Slack digest</p></section></main></body></html>

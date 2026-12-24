@@ -1,0 +1,12 @@
+{
+  "name": "quietfail",
+  "version": "0.1.0",
+  "description": "Finds n8n workflows that look green but quietly stopped doing their job. Read-only, runs on your machine.",
+  "type": "module",
+  "bin": { "quietfail": "src/cli.js" },
+  "files": ["src", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" },
+  "keywords": ["n8n", "monitoring", "automation", "workflow", "silent-failure", "agency"],
+  "license": "MIT"
+}

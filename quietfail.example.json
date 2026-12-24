@@ -1,0 +1,6 @@
+{
+  "instances": [
+    { "name": "Acme Dental", "url": "https://n8n.acme.example", "apiKeyEnv": "ACME_N8N_KEY" },
+    { "name": "Bright Studio", "url": "https://bright.app.n8n.cloud", "apiKeyEnv": "BRIGHT_N8N_KEY" }
+  ]
+}
